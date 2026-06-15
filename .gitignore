@@ -1,0 +1,44 @@
+# API keys and secrets
+config.json
+
+# Temporary test scripts
+_t*.py
+
+# SSL certificates (generated locally, never share the private key)
+certs/
+
+# Personal documents
+Renting_Carro/
+Documentos/
+
+# Claude Code settings
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+pip-wheel-metadata/
+.venv/
+venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# Whisper model cache (large files, downloaded automatically)
+# ~/.cache/huggingface/ is outside the repo anyway

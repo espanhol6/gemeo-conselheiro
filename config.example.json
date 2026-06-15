@@ -1,0 +1,12 @@
+{
+  "api_key": "sk-ant-YOUR_KEY_HERE",
+  "modelo": "claude-opus-4-8",
+  "max_tokens": 1024,
+  "whisper_modelo": "small",
+  "idioma": "pt",
+  "tecla_falar": "space",
+  "tecla_sair": "esc",
+  "voz_ritmo": 1.0,
+  "porta": 8443,
+  "codigo_acesso": ""
+}

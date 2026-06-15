@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0b0f14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <title>Gémeo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; }
+    body {
+      background: #0b0f14;
+      color: #e8edf2;
+      font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+    }
+
+    header { text-align: center; padding: 18px 0 6px; }
+    header h1 { font-size: 17px; font-weight: 600; letter-spacing: .3px; }
+
+    /* Indicador de estado da chamada */
+    #estado {
+      text-align: center;
+      font-size: 13px;
+      color: #8a96a3;
+      min-height: 20px;
+      padding-bottom: 8px;
+      transition: color .3s;
+    }
+    #estado.a_ouvir  { color: #4cd0a0; }
+    #estado.a_pensar { color: #e2b34c; }
+    #estado.a_falar  { color: #5aa7e8; }
+
+    /* Conversa */
+    #conversa {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .balao {
+      max-width: 84%;
+      padding: 10px 13px;
+      border-radius: 16px;
+      font-size: 15px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+    .balao.tu    { align-self: flex-end; background: #1d4ed8; border-bottom-right-radius: 5px; }
+    .balao.gemeo { align-self: flex-start; background: #1b232d; border-bottom-left-radius: 5px; }
+    .balao.erro  { align-self: center; background: #3a1d1d; color: #f0b3b3; font-size: 13px; }
+    .dica { align-self: center; color: #5b6671; font-size: 13px; text-align: center; margin-top: 40%; }
+
+    /* Botão de ligar/desligar */
+    footer { display: flex; justify-content: center; padding: 18px 0 26px; }
+    #botao {
+      width: 84px; height: 84px;
+      border-radius: 50%;
+      border: none;
+      font-size: 34px;
+      color: white;
+      background: radial-gradient(circle at 30% 30%, #34d399, #059669);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, .4);
+      cursor: pointer;
+      transition: background .3s;
+    }
+    #botao.ligado {
+      background: radial-gradient(circle at 30% 30%, #f87171, #dc2626);
+      animation: pulso 2s infinite;
+    }
+    @keyframes pulso {
+      0%   { box-shadow: 0 0 0 0 rgba(248, 113, 113, .35); }
+      70%  { box-shadow: 0 0 0 18px rgba(248, 113, 113, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0); }
+    }
+  </style>
+</head>
+<body>
+  <header><h1>🧠 Gémeo</h1></header>
+  <div id="estado"></div>
+
+  <div id="conversa">
+    <div class="dica">Liga os fones, carrega no botão<br>e fala como ao telefone.</div>
+  </div>
+
+  <footer>
+    <button id="botao" aria-label="Ligar">📞</button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
